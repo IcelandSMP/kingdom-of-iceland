@@ -64,7 +64,8 @@ img { display: block; max-width: 100%; }
   align-items: center;
   gap: 9px;
 }
-.brand-name img {
+.brand-name img,
+.brand-name .eu-flag {
   width: 22px;
   height: 15px;
   object-fit: cover;
@@ -520,7 +521,7 @@ img { display: block; max-width: 100%; }
 <body>
   <header class="topbar" id="top">
     <a class="brand" href="#top" aria-label="Kingdom of Iceland home">
-      <span class="brand-name">Kingdom of Iceland<img src="iceland-flag.png" alt="Flag of Iceland"></span>
+      <span class="brand-name">Kingdom of Iceland<img src="iceland-flag.png" alt="Flag of Iceland"><img class="eu-flag" src="european-union-flag.svg" alt="European Union flag"></span>
     </a>
     <button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
@@ -641,7 +642,7 @@ img { display: block; max-width: 100%; }
 
   <footer class="footer">
     <div class="footer-main">
-      <a class="brand" href="#top"><span class="brand-name">Kingdom of Iceland<img src="iceland-flag.png" alt="Flag of Iceland"></span></a>
+      <a class="brand" href="#top"><span class="brand-name">Kingdom of Iceland<img src="iceland-flag.png" alt="Flag of Iceland"><img class="eu-flag" src="european-union-flag.svg" alt="European Union flag"></span></a>
       <span class="quote">A northern kingdom. A shared future.</span>
       <a class="pill" href="#top">Back to top ↑</a>
     </div>
