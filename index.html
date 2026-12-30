@@ -411,6 +411,111 @@ img { display: block; max-width: 100%; }
 .diplomacy-grid strong { color: white; }
 .partner-line { display: flex; gap: 40px; margin-top: 65px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.22); font-size: 8px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.65); }
 
+.immigration { background: #0e1210; }
+.immigration-heading {
+  max-width: 1380px;
+  margin: 24px auto 42px;
+}
+.immigration-heading h2 {
+  margin: 0 0 16px;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 400;
+  line-height: .96;
+  letter-spacing: -.04em;
+}
+.immigration-heading h2 em { color: var(--ice); }
+.immigration-heading p {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.application-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1380px;
+  margin: 0 auto;
+}
+.application-card {
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #171d19, #101411);
+}
+.application-card h3 {
+  margin: 0 0 6px;
+  font-family: "Instrument Serif", serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+.application-card > p {
+  margin: 0 0 25px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.application-form { display: grid; gap: 17px; }
+.application-form label {
+  display: grid;
+  gap: 7px;
+  color: rgba(244,243,237,.82);
+  font-size: 11px;
+  font-weight: 600;
+}
+.application-form input,
+.application-form select,
+.application-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid rgba(244,243,237,.2);
+  border-radius: 2px;
+  background: rgba(5,8,7,.55);
+  color: var(--white);
+  font: 400 13px "DM Sans", sans-serif;
+}
+.application-form textarea { min-height: 112px; resize: vertical; }
+.application-form input::placeholder,
+.application-form textarea::placeholder { color: rgba(244,243,237,.38); }
+.application-form input:focus,
+.application-form select:focus,
+.application-form textarea:focus {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+.application-form select option { background: #111411; color: var(--white); }
+.application-consent {
+  grid-template-columns: 18px 1fr;
+  align-items: start;
+  gap: 10px !important;
+  color: var(--muted) !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  line-height: 1.6;
+}
+.application-consent input {
+  width: 16px;
+  min-height: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--ice);
+}
+.application-form .pill {
+  width: fit-content;
+  border: 0;
+  cursor: pointer;
+  font: 600 10px "Space Grotesk", sans-serif;
+}
+.application-note {
+  max-width: 900px;
+  margin: 24px auto 0;
+  color: rgba(244,243,237,.48);
+  font-size: 10px;
+  line-height: 1.7;
+}
+.application-note a { color: var(--ice); text-decoration: underline; text-underline-offset: 3px; }
+
 .join { text-align: center; background: var(--paper); color: var(--ink); }
 .join .crest { margin: 0 auto 28px; width: 48px; color: #567b86; border-color: #567b86; }
 .join h2 { margin: 24px 0 20px; }
@@ -473,8 +578,21 @@ img { display: block; max-width: 100%; }
 .reveal.visible { opacity: 1; transform: none; }
 
 @media (max-width: 850px) {
-  .nav { gap: 14px; }
-  .nav a:not(.nav-cta) { display: none; }
+  .menu { display: block; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    right: 0;
+    padding: 16px 4.5%;
+    background: rgba(11,13,12,.97);
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nav.open { display: flex; }
+  .nav a:not(.nav-cta) { display: block; padding: 10px 0; }
+  .application-grid { grid-template-columns: 1fr; }
   .statement-grid, .leader-section, .diplomacy-grid { grid-template-columns: 1fr; }
   .leader-section { min-height: 0; }
   .leader-copy { padding: 80px 5%; }
@@ -529,6 +647,7 @@ img { display: block; max-width: 100%; }
       <a href="#government">Government</a>
       <a href="#territory">Royal Family</a>
       <a href="#diplomacy">Diplomacy</a>
+      <a href="#immigration">Immigration</a>
       <a class="nav-cta" href="#join">Join Iceland ↗</a>
     </nav>
   </header>
@@ -622,9 +741,77 @@ img { display: block; max-width: 100%; }
       </div>
     </section>
 
+    <section class="section immigration" id="immigration">
+      <div class="kicker">05 / Immigration</div>
+      <div class="immigration-heading reveal">
+        <h2>Make Iceland<br><em>your next chapter.</em></h2>
+        <p>Apply for Icelandic citizenship or request a visa to visit. Please provide your Minecraft and Discord usernames so the administration can follow up with you.</p>
+      </div>
+      <div class="application-grid reveal">
+        <article class="application-card">
+          <h3>Citizenship application</h3>
+          <p>Tell us who you are and how you hope to take part in the Kingdom.</p>
+          <form class="application-form" action="https://formspree.io/f/xjyrzvoe" method="POST">
+            <input type="hidden" name="application_type" value="Citizenship application">
+            <input type="hidden" name="_subject" value="New Iceland citizenship application">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+            <label>Minecraft username
+              <input type="text" name="minecraft_username" autocomplete="off" maxlength="32" required placeholder="Your in-game name">
+            </label>
+            <label>Discord username <span aria-hidden="true">(required)</span>
+              <input type="text" name="discord_username" autocomplete="off" maxlength="64" required placeholder="Your Discord username">
+            </label>
+            <label>Why would you like to become an Icelandic citizen?
+              <textarea name="citizenship_reason" required maxlength="2000" placeholder="Tell us what draws you to Iceland and what you hope to do here."></textarea>
+            </label>
+            <label class="application-consent">
+              <input type="checkbox" name="privacy_acknowledged" value="Yes" required>
+              <span>I understand my application details will be processed by Formspree and reviewed by the Kingdom of Iceland administration.</span>
+            </label>
+            <button class="pill primary" type="submit">Submit citizenship application ↗</button>
+          </form>
+        </article>
+
+        <article class="application-card">
+          <h3>Visa request</h3>
+          <p>Request permission to visit Iceland for a defined purpose and period.</p>
+          <form class="application-form" action="https://formspree.io/f/xjyrzvoe" method="POST">
+            <input type="hidden" name="application_type" value="Visa request">
+            <input type="hidden" name="_subject" value="New Iceland visa request">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+            <label>Minecraft username
+              <input type="text" name="minecraft_username" autocomplete="off" maxlength="32" required placeholder="Your in-game name">
+            </label>
+            <label>Discord username <span aria-hidden="true">(required)</span>
+              <input type="text" name="discord_username" autocomplete="off" maxlength="64" required placeholder="Your Discord username">
+            </label>
+            <label>What is the purpose of your visit?
+              <select name="visit_purpose" required>
+                <option value="" selected disabled>Choose a purpose</option>
+                <option>Tourism or sightseeing</option>
+                <option>Trade or commerce</option>
+                <option>Diplomatic visit</option>
+                <option>Building or collaboration</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>How long do you plan to stay, and is there anything else we should know?
+              <textarea name="visit_details" required maxlength="2000" placeholder="Include your expected length of stay and any relevant details."></textarea>
+            </label>
+            <label class="application-consent">
+              <input type="checkbox" name="privacy_acknowledged" value="Yes" required>
+              <span>I understand my request details will be processed by Formspree and reviewed by the Kingdom of Iceland administration.</span>
+            </label>
+            <button class="pill primary" type="submit">Submit visa request ↗</button>
+          </form>
+        </article>
+      </div>
+      <p class="application-note">Submissions go to Formspree and can be reviewed in the form’s submissions dashboard. By applying, you agree to share these details with the Kingdom administration for the purpose of reviewing your request. Do not include passwords or sensitive personal information. See <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree’s privacy policy</a>.</p>
+    </section>
+
     <section class="section join" id="join">
       <span class="crest">I</span>
-      <div class="kicker">05 / Join the Kingdom</div>
+      <div class="kicker">06 / Join the Kingdom</div>
       <h2>THE KINGDOM OF<br><em>ICELAND</em></h2>
       <p class="join-copy"><strong>❄️ Stand With Iceland! Build a Strong and Prosperous Kingdom! ❄️</strong><br><br>Are you tired of unstable nations? Looking for peace, prosperity, and a strong community? Then the Kingdom of Iceland is waiting for you!</p>
       <div class="join-reasons">
